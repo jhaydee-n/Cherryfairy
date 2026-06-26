@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cherryfairy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <h1>Cherryfairy</h1>
+
+    <input type="text" id="buscador" placeholder="Buscar producto..." onkeyup="buscarProductos()">
+
+    <button onclick="abrirCarrito()">
+        🛒 <span id="contador">0</span>
+    </button>
+</header>
+
+<div class="anuncios">
+    <marquee>
+        🚚 Envíos a toda Guatemala • 💖 Ofertas especiales • 📞 3976-1855
+    </marquee>
+</div>
+
+<!-- ================= PRODUCTOS ================= -->
+<section class="productos">
+
+    <div class="card">
+        <img src="frio.jpg">
+        <h3>Conjunto 2 Piezas</h3>
+        <p>Q185</p>
+        <select class="talla">
+            <option>XS</option><option>S</option><option>M</option><option>L</option></select>
+        <select class="color"><option>Negro</option>
+            <option>Gris</option>
+            <option>Café</option></select>
+        <button onclick="agregarCarrito('Conjunto 2 Piezas',185,this)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+        <video controls><source src="skinny1.mp4"></video>
+        <h3>Leggins Skinny</h3>
+        <p>Q170</p>
+        <select class="talla"><option>XS</option><option>S</option><option>M</option><option>L</option></select>
+        <select class="color"><option>Negro</option></select>
+        <button onclick="agregarCarrito('Leggins Skinny',170,this)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+        <video controls><source src="cars.mp4"></video>
+        <h3>cars</h3>
+        <p>Q100</p>
+        <select class="talla"><option>XS</option>
+            <option>S</option>
+            <option>M</option><option>L</option></select>
+        <select class="color"><option>Blanco</option>
+            <option>Negro</option>
+            <option>gris</option>
+            <option>rojo</option>
+        </select>
+        <button onclick="agregarCarrito('Tops Cargo',100,this)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+    <img src="ts.jpg">
+    <h3>Top Strapless</h3>
+    <p>Q150</p>
+
+    <select class="talla">
+        <option>XS</option>
+        <option>S</option>
+        <option>M</option>
+        <option>L</option>
+    </select>
+
+    <select class="color">
+        <option>Blanco</option>
+        <option>Café</option>
+        <option>Negro</option>
+        <option>Rosado</option>
+        <option>Rojo</option>
+        <option>verde</option>
+    </select>
+
+    <button onclick="agregarCarrito('Top Strapless',150,this)">
+        Agregar al carrito
+    </button>
+</div>
+
+    <div class="card">
+        <img src="blusas.jpg">
+        <h3>Blusas</h3>
+        <p>Q68</p>
+        <select class="talla"><option>XS</option><option>S</option><option>M</option><option>L</option></select>
+        <select class="color"><option>Blanco</option><option>Negro</option></select>
+        <button onclick="agregarCarrito('Blusas',68,this)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+        <img src="vestidos.jpg">
+        <h3>Vestidos</h3>
+        <p>Q100</p>
+        <select class="talla"><option>XS</option><option>S</option><option>M</option><option>L</option></select>
+        <select class="color"><option>Blanco</option><option>Negro</option></select>
+        <button onclick="agregarCarrito('Vestidos',100,this)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+        <video controls><source src="body.mp4"></video>
+        <h3>Body</h3>
+        <p>Q157</p>
+        <select class="talla"><option>S</option><option>M</option><option>L</option></select>
+        <select class="color"><option>Negro</option><option>Nude</option></select>
+        <button onclick="agregarCarrito('Body',157,this)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+        <video controls><source src="fa.mp4"></video>
+        <h3>Falda 1 Vuelo</h3>
+        <p>Q100</p>
+        <select class="talla"><option>XS</option><option>S</option><option>M</option><option>L</option></select>
+        <select class="color"><option>Negro</option><option>Blanco</option></select>
+        <button onclick="agregarCarrito('Falda 1 Vuelo',100,this)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+        <img src="f.jpg">
+        <h3>Falda 3 Vuelos</h3>
+        <p>Q100</p>
+        <select class="talla"><option>XS</option><option>S</option><option>M</option><option>L</option></select>
+        <select class="color"><option>Negro</option><option>Blanco</option></select>
+        <button onclick="agregarCarrito('Falda 3 Vuelos',100,this)">Agregar al carrito</button>
+    </div>
+
+</section>
+
+<!-- ================= CARRITO ================= -->
+<div id="carrito" class="carrito">
+
+    <h2>🛒 Carrito</h2>
+
+    <div id="listaCarrito"></div>
+
+    <p>Envío: Q<span id="envio">0</span></p>
+    <h3>Total: Q<span id="total">0</span></h3>
+
+    <button onclick="vaciarCarrito()">Vaciar carrito</button>
+    <button onclick="cerrarCarrito()">Seguir comprando</button>
+
+    <button onclick="mostrarFormulario()">Pagar</button>
+
+    <!-- ================= FORMULARIO ================= -->
+    <div id="formulario" class="formulario">
+
+        <h2>Datos de envío</h2>
+
+        <input type="text" id="nombre" placeholder="Nombre completo">
+        <input type="tel" id="telefono" placeholder="Teléfono">
+
+        <select id="departamento">
+            <option value="">Seleccione departamento</option>
+        </select>
+
+        <select id="municipio">
+            <option value="">Seleccione municipio</option>
+        </select>
+
+        <input type="text" id="zona" placeholder="Zona">
+        <input type="text" id="referencia" placeholder="Referencia">
+
+        <button onclick="confirmarPedido()">Confirmar Pedido</button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+</html>
